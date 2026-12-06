@@ -261,7 +261,7 @@ The clinic app keeps only an **estimated age**: reception types "30", and it is 
 **The flow**
 1. **Trigger:** the clinic marks the visit **completed**. Cancelled and no-show visits never ask, so every review comes from a real visit.
 2. **The request:** a push **2–3 hours later** — "How was your visit with Dr Hamza Rauf?" — not straight away, because the patient may still be paying at the desk. The same request shows as a card on Home and on that visit. No medical detail in the push (§2.9 rule).
-   - **The Home card** (designed 2026-12-06, screen 4) sits under the medicine reminder, never above the next-visit card or a medicine due now. It names the doctor, the family member, the date and the clinic ("Ahmed · Thu 4 Dec · Smile Dental") and has five empty stars; tapping one opens the review sheet with that rating already chosen. × is *Not now*. When several requests wait, the newest shows with "+1 more" under it. The card goes once the review is posted, declined or 14 days old.
+   - **The Home card** (designed 2026-12-06, screen 4) sits under the medicine reminder, never above the next-visit card or a medicine due now. It names the doctor, the family member, the date and the clinic ("Ahmed · Thu 4 Dec · Smile Dental") and has five empty stars; tapping one opens the review sheet with that rating already chosen. × is *Not now*. When several requests wait, the newest shows with "+2 more waiting" under it (next point). The card goes once the review is posted, declined or 14 days old.
 3. **The review sheet** (a bottom sheet):
    - **Doctor:** 1–5 stars.
    - **Suggestion chips that change with the stars.** 4–5 stars: *Explains clearly · Gentle / painless · On time · Friendly · Good value*. 1–3 stars: *Long wait · Felt rushed · Painful · Cost not explained · Unhelpful staff*. Several may be ticked. Chips are quicker than typing and can be counted.
@@ -269,6 +269,15 @@ The clinic app keeps only an **estimated age**: reception types "30", and it is 
    - **Comment** (optional), with the note *"Don't include health details."*
    - **How your name shows:** "Ahmed K." or "Verified patient".
    - Low rating (1–2 stars on either): a tick, **"Ask the clinic to contact me"** (see below).
+   - **When more than one review is waiting** (decided 2026-12-06):
+     - **One card on Home**, the newest; "+2 more waiting" opens the **Reviews waiting** sheet: who went, which doctor, the date and clinic, days left, *Review* or *Skip* for each.
+     - **After posting a review**, if more are waiting, that sheet opens with "Thanks, your review is posted". It's the patient's choice from there; nothing else opens by itself.
+     - **At most one review push a day**, however many are waiting.
+     - **Same doctor again:** one request per doctor at a time (a newer visit replaces the older request), and no new request for that doctor for **30 days** after a review.
+     - **Treatment plan sessions** (root canal, braces): asked after the **last session**, or once a month during a long plan, never after every session. The sheet says so.
+     - **Several doctors in one visit** (a procedure line with another doctor): still one request; the review sheet shows a star row per doctor (up to 3), and the card says "and 1 other doctor".
+     - **The clinic part** is asked at most once per clinic every 30 days; in between, the sheet asks only about the doctor.
+     - Each family member's visit is its own review.
 4. **Limits:** one review per completed visit, by the family member who visited (the switcher names them). It can be **edited for 7 days**. The request lasts **14 days**; *Not now* asks once more, *Don't ask* stops it for that visit.
 5. **Before it is published**, an automatic check (Haiku, cheap): abusive words, phone numbers or links, and **health details** (a diagnosis, a medicine). A review that fails is sent back to the patient to change, with the reason; the stars alone are never held. The comment is never written to logs or error reports.
 
@@ -506,7 +515,7 @@ Splash
 
 ## 4a. UI & UX Design
 
-**Screens:** [FlexicaAI Patient App — UI & UX](https://claude.ai/artifact/RHVdMXHEcC1dKqQQJn6CBT), 24 phone screens plus the shared tab bar, clickable as a prototype (press Play on *Sign in*).
+**Screens:** [FlexicaAI Patient App — UI & UX](https://claude.ai/artifact/RHVdMXHEcC1dKqQQJn6CBT), 25 phone screens plus the shared tab bar, clickable as a prototype (press Play on *Sign in*).
 
 **Rules followed:** the clinic app's [FlexicaAI Screen Rules](https://claude.ai/artifact/X2YCXgoJynz9CojnVatrNr) (`D:\flexicaai\docs\responsive-ui-rules.md`). The patient app looks like the same product.
 
@@ -558,7 +567,9 @@ Splash
 23. **Typing "cardi"**: suggestions grouped as Specialties (Cardiologist, Paediatric cardiologist), Problems (Chest pain → Cardiologist), Doctors with their rating, Clinics in Lahore, and **In other cities · name matches only** (a Karachi clinic whose name matches, with its distance); a line saying it also finds "heart", "dil", "دل", and a link to Ask Flexica.
 24. **Cardiologists**: sort and filter chips, a "Lahore ▾" city button, "14 cardiologists in Lahore · highest rated first", doctor cards with stars, review count and top chip, a "New · 2 reviews" doctor, next free time and *Book*. Screen 5's doctor cards now show the rating too.
 
-**Still to design:** the sort sheet, the review request on a completed visit (Visits), the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
+25. **Reviews waiting (sheet)**: opened from "+2 more waiting" on Home, or after posting a review (green "Thanks, your review is posted"; `afterPost` tweak). Each waiting review: family member, doctor ("and 1 other doctor"), date and clinic, days left, *Review* / *Skip*; a note that a root canal is asked about after the last session; *Later*; "We send at most one review reminder a day."
+
+**Still to design:** the review sheet with a star row per doctor (several doctors in one visit), the sort sheet, the review request on a completed visit (Visits), the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
 
 ---
 
