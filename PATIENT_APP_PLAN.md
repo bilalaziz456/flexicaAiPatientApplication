@@ -261,6 +261,7 @@ The clinic app keeps only an **estimated age**: reception types "30", and it is 
 **The flow**
 1. **Trigger:** the clinic marks the visit **completed**. Cancelled and no-show visits never ask, so every review comes from a real visit.
 2. **The request:** a push **2–3 hours later** — "How was your visit with Dr Hamza Rauf?" — not straight away, because the patient may still be paying at the desk. The same request shows as a card on Home and on that visit. No medical detail in the push (§2.9 rule).
+   - **The Home card** (designed 2026-12-06, screen 4) sits under the medicine reminder, never above the next-visit card or a medicine due now. It names the doctor, the family member, the date and the clinic ("Ahmed · Thu 4 Dec · Smile Dental") and has five empty stars; tapping one opens the review sheet with that rating already chosen. × is *Not now*. When several requests wait, the newest shows with "+1 more" under it. The card goes once the review is posted, declined or 14 days old.
 3. **The review sheet** (a bottom sheet):
    - **Doctor:** 1–5 stars.
    - **Suggestion chips that change with the stars.** 4–5 stars: *Explains clearly · Gentle / painless · On time · Friendly · Good value*. 1–3 stars: *Long wait · Felt rushed · Painful · Cost not explained · Unhelpful staff*. Several may be ticked. Chips are quicker than typing and can be counted.
@@ -526,7 +527,7 @@ Splash
 1. **Sign in**: navy brand header with the form as a sheet over it; mobile number; *Verify with WhatsApp*; a note for numbers without WhatsApp (ask the clinic to update the number).
 2. **Verify**: the `LOGIN 4821-K9` code, a countdown, 3 steps, *Open WhatsApp*; the same note for numbers without WhatsApp.
 3. **Who is this for?**: profiles grouped by clinic, masked MRNs, *Link as me* for the same person at two clinics, *Add family member*, a note on the MRN check.
-4. **Home**: family switcher, next visit card, medicine reminder with *Taken*, quick actions (Book, Prescriptions, Treatment, Ask Flexica), specialty chips, nearby clinics.
+4. **Home**: family switcher, next visit card, medicine reminder with *Taken*, the **review request card** (§2.10; a `reviewCard` tweak hides it), quick actions (Book, Prescriptions, Treatment, Ask Flexica), specialty chips, nearby clinics.
 5. **Find care**: search, Clinics / Doctors / Specialties, Filters · 2 + chips, Map toggle, doctor cards with the next free slot and *Book*.
 6. **Doctor & slots**: profile, clinic picker, a sideways date strip, morning/evening slot chips (booked ones crossed out), fixed *Continue*.
 7. **Confirm booking (sheet)**: summary, who it's for, visit type, reason, slot-hold countdown, *Confirm booking*.
@@ -557,7 +558,7 @@ Splash
 23. **Typing "cardi"**: suggestions grouped as Specialties (Cardiologist, Paediatric cardiologist), Problems (Chest pain → Cardiologist), Doctors with their rating, Clinics in Lahore, and **In other cities · name matches only** (a Karachi clinic whose name matches, with its distance); a line saying it also finds "heart", "dil", "دل", and a link to Ask Flexica.
 24. **Cardiologists**: sort and filter chips, a "Lahore ▾" city button, "14 cardiologists in Lahore · highest rated first", doctor cards with stars, review count and top chip, a "New · 2 reviews" doctor, next free time and *Book*. Screen 5's doctor cards now show the rating too.
 
-**Still to design:** the sort sheet, the review-request card on Home and on a completed visit, the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
+**Still to design:** the sort sheet, the review request on a completed visit (Visits), the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
 
 ---
 
