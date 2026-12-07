@@ -196,6 +196,8 @@ Two QR codes were designed and then dropped at the owner's decision:
 - **Sign-in QR from reception** — WhatsApp verification covers nearly everyone, and a code that opens a patient's records is the riskiest sign-in method (whoever holds the paper gets in). Reception can help an elderly patient sign in with WhatsApp on their own phone instead.
 - **Check-in QR at reception** — reception already marks a patient *arrived* in one click, and patients go to the desk on arrival anyway. The **live queue does not depend on it**: the app shows "You're 3rd in line" from the arrived status, whoever sets it.
 
+**How the line is shown (owner, 2026-12-08):** the line is only patients reception has marked **arrived**. The app shows "Now serving #15", who is next, and the patient's own place ("You're 2nd in line"). Absent tokens are skipped, not waited for: with #11 done and #12, #13 not yet here, #15 can be with the doctor. A patient not checked in sees "You haven't checked in — please go to reception" and no place. Only token numbers are shown, never names. When a token arrives late, each clinic chooses: **late patients go next** (the default, token order) or **go to the back** (arrival order); the app follows the same order as the doctor's list.
+
 **Later, if a busy clinic asks:** an **"I'm here" button** in the app that works only near the clinic (its map location) and around the appointment time. No poster, no scanner.
 
 ### 2.8 Age at the clinic vs date of birth in the app (decided 2026-12-06)
