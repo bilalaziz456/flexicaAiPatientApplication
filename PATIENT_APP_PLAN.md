@@ -299,6 +299,29 @@ The clinic app keeps only an **estimated age**: reception types "30", and it is 
 
 **In the clinic app:** a **Reviews** page (clinic admin; each doctor sees their own): average per doctor and for the clinic, chip counts, a trend over time, the reviews with Reply and Report, and the low-rating notices. The super admin gets a list of reported reviews to decide, and the `reviews` switch on the clinic page.
 
+### 2.11 The doctor's profile (decided 2026-12-08)
+
+The clinic app enters it; the patient app shows it. Today the clinic stores only a doctor's specialties, fee and hours.
+
+**Where it is entered (clinic app):** a **"Profile for patients"** section on **Add team member** (when the role is Doctor) and on the staff record's **Edit**, under the existing Specialties. The clinic admin fills it, and a doctor may edit their own.
+
+| Field | Example | Rule |
+|---|---|---|
+| Specialties (exists) | Endodontist, General dentist | Required, as today |
+| **Qualifications** | BDS · de'Montmorency College of Dentistry, Lahore · 2014; FCPS · Operative Dentistry · CPSP · 2019 | **At least one degree required.** Each: degree, subject (optional), institution, year (optional); up to 8. Degree suggestions = core's general list (MBBS, BDS, FCPS, MCPS, MD, MS, MRCP, FRCS, Diploma…) + the specialty module's (dental: MDS, MSc Endodontics, MFDS…); any text accepted |
+| **Practising since** | 2016 (month optional) | **Required.** STORED as a year, never as "years of experience": the app shows this year minus that year, so "10 years" becomes "11 years" by itself. The form also accepts "10 years" and turns it into the year |
+| **Registration** | PMDC · 12345-D (GCC: DHA, DoH, MOH) | Optional. The app shows **"Registration checked"** only after FlexicaAI's team has checked it; a typed number alone shows nothing |
+| **Treatments offered** | Root canal, Crowns & bridges, Fillings | Optional. Chips from the **specialty module's** list (dental: Root canal, Crowns & bridges, Implants, Braces, Aligners, Fillings, Scaling & cleaning, Extractions, Wisdom teeth, Whitening, Veneers, Dentures, Kids dentistry, Gum treatment; derma and hair bring their own), each with synonyms ("RCT", "nerve treatment") so search finds it. A treatment the clinic types itself shows on the profile but is not searchable until matched to the list |
+| Photo, About, Languages | | Optional. About: up to 300 characters, no promises of results |
+
+**Shown in the patient app only when complete:** **Show in the patient app** turns on only once the doctor has a specialty, a degree, practising since and a **photo**; until then the clinic's staff list says **"Profile incomplete"** (doctors added before this change too).
+
+**In the patient app:**
+- **Doctor profile** (screen 26): photo, name, specialties, "Registration checked", three figures (experience, rating with reviews, fee), treatments as chips, qualifications (degree, subject, institution · year), About, languages, next free time and *Book*.
+- **Search cards and the slots screen:** "Endodontist · BDS, FCPS · 10 yrs" beside the rating.
+- **Search:** "RCT" or "root canal" finds the doctors who offer it in the patient's city; a **Treatment** filter.
+- **Later, not now:** linking a treatment to the clinic's procedures price list to show "Root canal from Rs 15,000".
+
 ## 3. Additional Features (recommended)
 
 ### High value — consider for Phase 1/2
@@ -515,7 +538,7 @@ Splash
 
 ## 4a. UI & UX Design
 
-**Screens:** [FlexicaAI Patient App — UI & UX](https://claude.ai/artifact/RHVdMXHEcC1dKqQQJn6CBT), 25 phone screens plus the shared tab bar, clickable as a prototype (press Play on *Sign in*).
+**Screens:** [FlexicaAI Patient App — UI & UX](https://claude.ai/artifact/RHVdMXHEcC1dKqQQJn6CBT), 26 phone screens plus the shared tab bar, and one clinic-app form, clickable as a prototype (press Play on *Sign in*).
 
 **Rules followed:** the clinic app's [FlexicaAI Screen Rules](https://claude.ai/artifact/X2YCXgoJynz9CojnVatrNr) (`D:\flexicaai\docs\responsive-ui-rules.md`). The patient app looks like the same product.
 
@@ -568,6 +591,11 @@ Splash
 24. **Cardiologists**: sort and filter chips, a "Lahore ▾" city button, "14 cardiologists in Lahore · highest rated first", doctor cards with stars, review count and top chip, a "New · 2 reviews" doctor, next free time and *Book*. Screen 5's doctor cards now show the rating too.
 
 25. **Reviews waiting (sheet)**: opened from "+2 more waiting" on Home, or after posting a review (green "Thanks, your review is posted"; `afterPost` tweak). Each waiting review: family member, doctor ("and 1 other doctor"), date and clinic, days left, *Review* / *Skip*; a note that a root canal is asked about after the last session; *Later*; "We send at most one review reminder a day."
+
+**Doctor's profile (row 8 on the canvas, §2.11)**
+
+26. **Doctor profile**: from the slots screen's "Profile" link — photo, specialties, "PMDC registration checked", experience / rating / fee, treatments, qualifications, About and languages, *Book* at the bottom. Search cards (screen 5) and the slots screen (6) show "Endodontist · BDS, FCPS · 10 yrs".
+- **Clinic app · Add team member (doctor)**: the "Profile for patients" section — specialties, qualifications rows, practising since ("Shows as 10 years' experience"), registration, treatments offered as chips, photo, About, languages — and a side panel with the **Show in the patient app** switch (off until a photo is added), what is still missing, and a preview of the search card.
 
 **Still to design:** the review sheet with a star row per doctor (several doctors in one visit), the sort sheet, the review request on a completed visit (Visits), the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
 
@@ -642,7 +670,7 @@ GET /clinics?city=&lat=&lng=&radiusKm=&specialization=&q=     city by default; r
 GET /clinics/{id}
 GET /doctors?q=&specializationId=&city=&clinicId=&lat=&lng=&availableOn=&sort=recommended|rating|distance|earliest|fee
 GET /cities                               the cities with FlexicaAI clinics (city picker; location → nearest city)
-GET /doctors/{id}
+GET /doctors/{id}                         profile: qualifications, experienceYears (worked out from practisingSince), registrationChecked, treatments, photo, about, languages (§2.11)
 GET /specializations
 GET /doctors/{id}/slots?clinicId=&date=
 ```
@@ -709,7 +737,7 @@ GET    /clinics/{id}/reviews?stars=&cursor=
 4. **Online booking settings** per clinic/doctor — enable/disable online booking, booking window (e.g. next 14 days), cancellation cutoff, advance fee.
 5. **Appointment source** field — `walk-in | phone | mobile_app`.
 6. **Visibility flags** on records — which notes, prescriptions and reports patients can see.
-7. **Doctor public profile** — photo, bio, qualifications, experience, fee, languages.
+7. **Doctor public profile** (§2.11) — qualifications, practising since (experience worked out), registration + a FlexicaAI check, treatments offered (module list with synonyms), photo, about, languages, and the "Show in the patient app" switch; entered on Add team member and the staff record.
 8. **Specializations master list**.
 9. **Real-time updates** — new app bookings appear on the reception dashboard (WebSocket / polling).
 10. **Live queue** — nothing new to build for check-in: reception marks arrivals as today (`arrived` status, `appointments.arrived_at`), and the patient API reads the status and appointment numbers to show the queue. No QR (§2.7).
@@ -741,7 +769,7 @@ AiAccountControl (accountId, aiDisabled, cooldownUntil, flaggedAt)            su
 Patient (id, clinicId NOT NULL, mrnLabel, fullName, phone E.164, dob, gender…)  one row PER CLINIC; dob = estimated from the age reception types (§2.8)
    → found for an account by: phone = account.phone AND clinic.patientAppEnabled AND not deleted
 Clinic (id, name, address, lat, lng, phone, timings, photos, isOnlineBookingEnabled)
-Doctor (id, name, photo, qualifications, experienceYears, fee, bio)
+Doctor (id, name, photo, qualifications[{degree, subject, institution, year}], practisingSince, registration{body, number, checkedAt}, treatments[], fee, about, languages[], showInApp)   experience = this year − practisingSince (§2.11)
 Specialization (id, name, icon)
 DoctorSpecialization (doctorId, specializationId)
 DoctorClinicSchedule (doctorId, clinicId, dayOfWeek, start, end, slotMinutes)
