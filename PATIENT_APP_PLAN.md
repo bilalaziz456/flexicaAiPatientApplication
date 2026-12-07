@@ -303,21 +303,27 @@ The clinic app keeps only an **estimated age**: reception types "30", and it is 
 
 The clinic app enters it; the patient app shows it. Today the clinic stores only a doctor's specialties, fee and hours.
 
-**Where it is entered (clinic app):** a **"Profile for patients"** section on **Add team member** (when the role is Doctor) and on the staff record's **Edit**, under the existing Specialties. The clinic admin fills it, and a doctor may edit their own.
+**Where it is entered (clinic app):** a **"Profile for patients"** section on **Add team member** (when the role is Doctor) and on the staff record's **Edit**, under the existing Specialties. The clinic admin fills it on the staff record; a doctor edits their own on their **Account page** (profile fields and picture only, never fee, hours or permissions); managers cannot. The required fields are required on Edit too, so a doctor added before this change must have them filled in before their record can be saved (owner, 2026-12-08).
 
 | Field | Example | Rule |
 |---|---|---|
 | Specialties (exists) | Endodontist, General dentist | Required, as today |
 | **Qualifications** | BDS · de'Montmorency College of Dentistry, Lahore · 2014; FCPS · Operative Dentistry · CPSP · 2019 | **At least one degree required.** Each: degree, subject (optional), institution, year (optional); up to 8. Degree suggestions = core's general list (MBBS, BDS, FCPS, MCPS, MD, MS, MRCP, FRCS, Diploma…) + the specialty module's (dental: MDS, MSc Endodontics, MFDS…); any text accepted |
 | **Practising since** | 2016 (month optional) | **Required.** STORED as a year, never as "years of experience": the app shows this year minus that year, so "10 years" becomes "11 years" by itself. The form also accepts "10 years" and turns it into the year |
-| **Registration** | PMDC · 12345-D (GCC: DHA, DoH, MOH) | Optional. The app shows **"Registration checked"** only after FlexicaAI's team has checked it; a typed number alone shows nothing |
+| **Registration** | PMDC · 12345-D (GCC: DHA, DoH, MOH) | Optional. Shown to patients exactly as the clinic typed it; **no "Registration checked" badge and no FlexicaAI check** (owner, 2026-12-08). Without one, the clinic app shows **"Registration number not added"** on the staff list, the staff record and the doctor's Account page, so it is added when the doctor gets it |
+| **National identity number** | Pakistan · 35202-1234567-1 | **Required** (owner, 2026-12-08). Country + number: CNIC (13 digits), Emirates ID (15), Saudi National ID / Iqama (10), QID (11), Kuwait Civil ID (12), Oman Civil ID, Bahrain CPR (9). Never shown to patients; shown to the clinic only masked (35202-*****67-1); stored only as a keyed hash. It links one doctor across clinics — see below |
 | **Treatments offered** | Root canal, Crowns & bridges, Fillings | Optional. Chips from the **specialty module's** list (dental: Root canal, Crowns & bridges, Implants, Braces, Aligners, Fillings, Scaling & cleaning, Extractions, Wisdom teeth, Whitening, Veneers, Dentures, Kids dentistry, Gum treatment; derma and hair bring their own), each with synonyms ("RCT", "nerve treatment") so search finds it. A treatment the clinic types itself shows on the profile but is not searchable until matched to the list |
-| Photo, About, Languages | | Optional. About: up to 300 characters, no promises of results |
+| Photo | | The doctor's own **account picture** — no separate photo (owner, 2026-12-08). Required to be shown in the app |
+| About, Languages | | Optional. About: up to 300 characters, no promises of results |
 
-**Shown in the patient app only when complete:** **Show in the patient app** turns on only once the doctor has a specialty, a degree, practising since and a **photo**; until then the clinic's staff list says **"Profile incomplete"** (doctors added before this change too).
+**Shown in the patient app only when complete:** **Show in the patient app** turns on only once the doctor has a specialty, a degree, practising since, a national identity number and a **photo**; until then the clinic's staff list says **"Profile incomplete"** (doctors added before this change too).
+
+**One doctor, several clinics (owner, 2026-12-08):** a doctor has one account in each clinic they work at, each with that clinic's own fee and hours. Accounts with the same national identity number are the same doctor, and the app shows them once, listing each clinic with its own fee. Where both accounts have a registration number it must agree, and the names must match; otherwise they are not linked and FlexicaAI's team sorts them out. A clinic never sees another clinic's doctors through this.
+
+**When a doctor moves to another clinic (owner, 2026-12-08):** his old clinic suspends or deletes his account there, and first decides what happens to his upcoming appointments — move them to another doctor, cancel them (the patient sees "Cancelled – doctor no longer available"), or leave them. Patients are told of a move or a cancel by **push notification only, no WhatsApp message**; patients without the app are listed for reception as **"Call these patients"**. Built together with the patient app. He disappears from that clinic in search at once. The new clinic adds him with his national identity number and is offered **Copy profile** (only what patients could already see; editable). His **doctor rating follows him**; the clinic's rating stays with the clinic. A patient who saved him as a **favourite** sees "Dr. … has left <clinic>", then "Available at <clinic>" for each clinic he is at now, or "Not available at any clinic right now".
 
 **In the patient app:**
-- **Doctor profile** (screen 26): photo, name, specialties, "Registration checked", three figures (experience, rating with reviews, fee), treatments as chips, qualifications (degree, subject, institution · year), About, languages, next free time and *Book*.
+- **Doctor profile** (screen 26): photo, name, specialties, registration number as the clinic typed it, the clinics they work at (each with its fee), three figures (experience, rating with reviews, fee), treatments as chips, qualifications (degree, subject, institution · year), About, languages, next free time and *Book*.
 - **Search cards and the slots screen:** "Endodontist · BDS, FCPS · 10 yrs" beside the rating.
 - **Search:** "RCT" or "root canal" finds the doctors who offer it in the patient's city; a **Treatment** filter.
 - **Later, not now:** linking a treatment to the clinic's procedures price list to show "Root canal from Rs 15,000".
@@ -594,7 +600,7 @@ Splash
 
 **Doctor's profile (row 8 on the canvas, §2.11)**
 
-26. **Doctor profile**: from the slots screen's "Profile" link — photo, specialties, "PMDC registration checked", experience / rating / fee, treatments, qualifications, About and languages, *Book* at the bottom. Search cards (screen 5) and the slots screen (6) show "Endodontist · BDS, FCPS · 10 yrs".
+26. **Doctor profile**: from the slots screen's "Profile" link — photo, specialties, PMDC number as the clinic typed it (the canvas still shows a "checked" badge, dropped 2026-12-08), the clinics they work at, experience / rating / fee, treatments, qualifications, About and languages, *Book* at the bottom. Search cards (screen 5) and the slots screen (6) show "Endodontist · BDS, FCPS · 10 yrs".
 - **Clinic app · Add team member (doctor)**: the "Profile for patients" section — specialties, qualifications rows, practising since ("Shows as 10 years' experience"), registration, treatments offered as chips, photo, About, languages — and a side panel with the **Show in the patient app** switch (off until a photo is added), what is still missing, and a preview of the search card.
 
 **Still to design:** the review sheet with a star row per doctor (several doctors in one visit), the sort sheet, the review request on a completed visit (Visits), the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
