@@ -546,7 +546,7 @@ Splash
 
 ## 4a. UI & UX Design
 
-**Screens:** [FlexicaAI Patient App — UI & UX](https://claude.ai/artifact/RHVdMXHEcC1dKqQQJn6CBT), 26 phone screens plus the shared tab bar, and one clinic-app form, clickable as a prototype (press Play on *Sign in*).
+**Screens:** [FlexicaAI Patient App — UI & UX](https://claude.ai/artifact/RHVdMXHEcC1dKqQQJn6CBT), 27 phone screens plus the shared tab bar, and five clinic-app screens, clickable as a prototype (press Play on *Sign in*).
 
 **Rules followed:** the clinic app's [FlexicaAI Screen Rules](https://claude.ai/artifact/X2YCXgoJynz9CojnVatrNr) (`D:\flexicaai\docs\responsive-ui-rules.md`). The patient app looks like the same product.
 
@@ -605,6 +605,13 @@ Splash
 26. **Doctor profile** (drawn full length): from the slots screen's "Profile" link — photo, specialties, registration as the clinic typed it ("PMDC · 12345-D", no badge), three figures (experience, rating with reviews, fee — "Rs 2,000 · from · 2 clinics" when the doctor works at more than one), a **Works at** card listing each clinic with its own fee, distance and next free time (opens that clinic's slots), treatments, qualifications, About and languages, *Book* at the bottom (the nearest clinic's next free time). Search cards (screen 5) and the slots screen (6) show "Endodontist · BDS, FCPS · 10 yrs".
 - **Clinic app · Add team member (doctor)**: the "Profile for patients" section — specialties; **national identity number** (country + number, "Never shown to patients. Once saved, the clinic sees only 35202-*****67-1"), and under it, when another clinic has the same doctor, the **Copy profile** offer (patient-visible fields only, not fee, hours or specialties; `copyOffer` tweak); qualifications rows; practising since ("Shows as 10 years' experience"); registration, optional ("Patients see it exactly as typed. Left empty, the team list says 'Registration number not added'"); treatments offered as chips; the account picture (uploaded after adding); About; languages — and a side panel with the **Show in the patient app** switch (off until the account picture is added; "Profile incomplete" on the team list until then), the checklist (specialty, a degree, practising since, national identity number, photo), and a preview of the search card.
 - **Clinic app · Doctor leaving** (§2.11): suspending a doctor first asks what happens to their upcoming appointments ("14 upcoming appointments") — **Move them to another doctor** (a doctor picker; all of them move), **Cancel them** (patients see "Cancelled – doctor no longer available" and can book again) or **Leave them** (stay booked for reception to sort out); the button names the choice ("Cancel 14 appointments & suspend"). A note that app users get a push only, no WhatsApp; a preview of that push; and **Call these patients** — the ones without the app, each with appointment number, date, time, masked phone and a *Called* button. The doctor leaves this clinic's search at once.
+
+**Doctor moves, team list, doctor's account & live queue setting (row 9 on the canvas)**
+
+27. **Favourite doctors**: a saved doctor who left shows "Dr … has left <clinic>", then "Available at <clinic>" with distance, next free time, fee and *Book* for each clinic he is at now, or "Not available at any clinic right now" with *Remove*.
+- **Clinic app · Team**: "Profile incomplete" and "Registration number not added" badges, a filter for each, a banner counting doctors not yet in the patient app, and an older doctor's staff record that can't be saved until national identity number, a degree and practising since are filled in.
+- **Clinic app · Doctor's own Account page**: account picture upload; the profile for patients (qualifications, practising since, registration with "Registration number not added", treatments, About, languages); the patient-app checklist; and a read-only "Set by your clinic" card (specialties, masked national identity number, fee, hours, permissions).
+- **Clinic app · Settings → Live queue**: late arrivals go next (token order, default) or go to the back (arrival order), with a worked example of the doctor's list in each order (tweak `lateGoToBack`).
 
 **Still to design:** the review sheet with a star row per doctor (several doctors in one visit), the sort sheet, the review request on a completed visit (Visits), the Teeth tab's lower jaw (48–41 / 31–38, milk 85–81 / 71–75), the dark-mode pass, the family-switcher sheet, the MRN-check sheet, the ⋯ action sheet, the map view, empty, loading and error states, and the Urdu (RTL) layout check.
 
